@@ -78,7 +78,7 @@ def cal():
       edate = datetime.strptime(f"{year}-{m}-{str(day).zfill(2)}", "%Y-%m-%d").date()
 
       evt = Event()
-      evt.add('uid', f'kbo-{id}')
+      evt.add('uid', f'ast-{id}')
       evt.add('summary', title)
       evt.add('dtstart', edate)
       evt.add('dtend', edate)

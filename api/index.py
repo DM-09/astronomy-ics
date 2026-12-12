@@ -23,7 +23,7 @@ def home(): return '천문달력.ics'
 
 @app.route('/cal')
 def cal():
-  year = str(date.today().year)
+  year = date.today().year
   id = 1
   cal = Calendar()
   cal.add('prodid', '-//DM//KO')
@@ -31,9 +31,10 @@ def cal():
   cal.add('x-wr-calname', f'천문 달력')
   cal.add('x-wr-timezone', 'Asia/Seoul')
 
-  for m in range(1, 13):
+  for m in range(1, 14):
+    if m == 13: year += 1; m = 1
     url = 'https://astro.kasi.re.kr/life/pageView/7'
-    data = {'yyyy': year, 'mm': str(m).zfill(2)}
+    data = {'yyyy': str(year), 'mm': str(m).zfill(2)}
     headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36'}
     res = req.post(url, data=data, headers=headers)
 
